@@ -1,1 +1,28 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+  --wechat-green: #07c160;
+  --wechat-green-dark: #056c35;
+  --wechat-green-tint: #e8f8f0;
+  --wechat-bg: #ededed;
+  --wechat-surface: #ffffff;
+  --wechat-text: #191919;
+  --wechat-text-muted: #595959;
+  --wechat-divider: #e5e5e5;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background-color: var(--wechat-bg);
+  color: var(--wechat-text);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
+    "Microsoft YaHei", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}

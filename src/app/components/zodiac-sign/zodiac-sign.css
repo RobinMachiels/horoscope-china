@@ -1,0 +1,67 @@
+.zodiac-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1rem;
+  padding: 0.75rem 0.5rem;
+}
+
+.image-frame {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem;
+  border-radius: 24px;
+  background-color: #f7f7f7;
+  border: 1px solid var(--wechat-divider);
+}
+
+.zodiac-image {
+  display: block;
+  width: 120px;
+  height: 120px;
+  border-radius: 20px;
+}
+
+.panel-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.panel-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--wechat-green-dark);
+}
+
+.panel-title {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--wechat-text);
+}
+
+.traits-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  max-width: 260px;
+}
+
+.trait-item {
+  padding: 0.375rem 0.75rem;
+  border-radius: 999px;
+  background-color: var(--wechat-green-tint);
+  color: var(--wechat-green-dark);
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-transform: capitalize;
+}

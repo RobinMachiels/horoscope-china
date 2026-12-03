@@ -1,9 +1,16 @@
-import { Component } from '@angular/core';
+import { NgOptimizedImage } from '@angular/common';
+import { Component, input } from '@angular/core';
 
 @Component({
-  imports: [],
+  imports: [NgOptimizedImage],
   selector: 'app-zodiac-sign',
   styleUrl: './zodiac-sign.css',
   templateUrl: './zodiac-sign.html',
 })
-export class ZodiacSign {}
+export class ZodiacSign {
+  readonly label = input.required<string>();
+  readonly title = input.required<string>();
+  readonly traits = input.required<string[]>();
+  readonly image = input.required<string>();
+  readonly imageAlt = input.required<string>();
+}

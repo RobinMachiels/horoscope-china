@@ -1,14 +1,17 @@
 export type ZodiacSign = {
-    name:string;
-    traits:string[];
-}
+    name: string;
+    traits: string[];
+    image: string;
+};
 
 export type ZodiacElement = {
-    name:string;
-    traits:string[];
-}
+    name: string;
+    traits: string[];
+    image: string;
+};
 
-export interface Zodiac{
-    sign:ZodiacSign;
-    element:ZodiacElement;
+export interface Zodiac {
+    chineseYear: number;
+    sign: ZodiacSign;
+    element: ZodiacElement;
 }

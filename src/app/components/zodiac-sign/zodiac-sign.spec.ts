@@ -12,6 +12,11 @@ describe('ZodiacSign', () => {
 
     fixture = TestBed.createComponent(ZodiacSign);
     component = fixture.componentInstance;
+    fixture.componentRef.setInput('label', 'Dierenriemteken');
+    fixture.componentRef.setInput('title', 'Dragon');
+    fixture.componentRef.setInput('traits', ['confident', 'intelligent']);
+    fixture.componentRef.setInput('image', 'images/zodiac/dragon.svg');
+    fixture.componentRef.setInput('imageAlt', 'Illustratie van Dragon');
     await fixture.whenStable();
   });
 

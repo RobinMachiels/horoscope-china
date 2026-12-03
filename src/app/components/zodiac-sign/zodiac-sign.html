@@ -1,1 +1,22 @@
-<p>zodiac-sign works!</p>
+<article class="zodiac-panel">
+  <div class="image-frame">
+    <img
+      [ngSrc]="image()"
+      [alt]="imageAlt()"
+      width="120"
+      height="120"
+      class="zodiac-image"
+    />
+  </div>
+
+  <div class="panel-header">
+    <span class="panel-label">{{ label() }}</span>
+    <h2 class="panel-title">{{ title() }}</h2>
+  </div>
+
+  <ul class="traits-list" [attr.aria-label]="label() + ' eigenschappen'">
+    @for (trait of traits(); track trait) {
+      <li class="trait-item">{{ trait }}</li>
+    }
+  </ul>
+</article>

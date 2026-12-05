@@ -130,7 +130,8 @@ export class ZodiacStore {
 
     private parseIsoDate(value: string): Date | null {
         const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value.trim());
-        console.log(match);
+        console.log('const match = ' + match);
+        console.log('input ' + value);
         if (!match) {
             return null;
         }

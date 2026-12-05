@@ -106,6 +106,9 @@ export class ZodiacStore {
         const chineseYear = this.getChineseYear(parsedDate);
         const signIndex = (((chineseYear - 4) % 12) + 12) % 12;
         const elementIndex = Math.floor((((chineseYear - 4) % 10) + 10) % 10 / 2);
+        //werkt omdat de data in de juiste volgorde staat
+        //persoonlijk had ik wwarschijnlijk een switch gemaakt en een find of filter uitgevoerd op de array om het teken/element te vinden
+
 
         return {
             chineseYear,
@@ -127,6 +130,7 @@ export class ZodiacStore {
 
     private parseIsoDate(value: string): Date | null {
         const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value.trim());
+        console.log(match);
         if (!match) {
             return null;
         }
@@ -156,7 +160,7 @@ export class ZodiacStore {
         const relatedYearPart = formatter
             .formatToParts(date)
             .find((part) => (part.type as string) === 'relatedYear');
-
+        console.log(formatter.formatToParts(date));
         if (relatedYearPart) {
             const parsedYear = Number(relatedYearPart.value);
             if (!Number.isNaN(parsedYear)) {

@@ -1,8 +1,8 @@
 <main class="wechat-main">
-  <section class="wechat-card" aria-label="Geboortedatum en horoscoopresultaat">
+  <section class="wechat-card" [attr.aria-label]="ui().horoscopeSectionAriaLabel">
       <div class="date-row">
         <div class="date-field">
-          <label for="birth-date" class="date-label">Geboortedatum</label>
+          <label for="birth-date" class="date-label">{{ ui().birthDateLabel }}</label>
           <input
             id="birth-date"
             type="date"
@@ -14,7 +14,7 @@
 
         @if (zodiac(); as current) {
           <div class="year-badge" aria-live="polite">
-            Chinees jaar: <strong>{{ current.chineseYear }}</strong>
+            {{ ui().chineseYearLabel }} <strong>{{ current.chineseYear }}</strong>
           </div>
         }
       </div>
@@ -25,28 +25,58 @@
         <div class="horoscope-grid">
           <app-zodiac-sign
             class="grid-sign"
-            label="Dierenriemteken"
+            [label]="ui().signLabel"
             [title]="current.sign.name"
             [traits]="current.sign.traits"
             [image]="current.sign.image"
-            [imageAlt]="'Illustratie van ' + current.sign.name"
+            [imageAlt]="ui().signImageAltPrefix + ' ' + current.sign.name"
           />
 
           <div class="vertical-divider" role="separator"></div>
 
           <app-zodiac-sign
             class="grid-element"
-            label="Element"
+            [label]="ui().elementLabel"
             [title]="current.element.name"
             [traits]="current.element.traits"
             [image]="current.element.image"
-            [imageAlt]="'Illustratie van element ' + current.element.name"
+            [imageAlt]="ui().elementImageAltPrefix + ' ' + current.element.name"
           />
         </div>
       } @else {
         <p class="empty-state" role="status">
-          Vul een geldige geboortedatum in om jouw Chinese dierenriemteken en element te zien.
+          {{ ui().emptyStateMessage }}
         </p>
       }
+
+      <footer class="card-footer">
+        <span class="language-label">{{ ui().languageSwitcherLabel }}</span>
+        <div
+          class="language-toggle"
+          role="group"
+          [attr.aria-label]="ui().languageSwitcherLabel"
+        >
+          <button
+            type="button"
+            class="language-button"
+            [class.language-button--active]="language() === 'nl'"
+            [attr.aria-pressed]="language() === 'nl'"
+            [attr.aria-label]="ui().languageNames.nl"
+            (click)="setLanguage('nl')"
+          >
+            NL
+          </button>
+          <button
+            type="button"
+            class="language-button"
+            [class.language-button--active]="language() === 'en'"
+            [attr.aria-pressed]="language() === 'en'"
+            [attr.aria-label]="ui().languageNames.en"
+            (click)="setLanguage('en')"
+          >
+            EN
+          </button>
+        </div>
+      </footer>
   </section>
 </main>

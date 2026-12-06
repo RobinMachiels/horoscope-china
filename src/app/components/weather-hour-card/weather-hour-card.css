@@ -1,0 +1,92 @@
+.hour-card {
+  background-color: #fafafa;
+  border: 1px solid var(--wechat-divider);
+  border-radius: 12px;
+  padding: 0.875rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hour-card--night {
+  background-color: #f0f3f7;
+  border-color: #d6dde6;
+}
+
+.hour-card--past {
+  opacity: 0.78;
+}
+
+.hour-card--current {
+  opacity: 1;
+  background-color: var(--wechat-green-tint);
+  border: 2px solid var(--wechat-green-dark);
+  box-shadow: 0 2px 8px rgba(7, 193, 96, 0.16);
+}
+
+.hour-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.hour-time {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--wechat-text);
+}
+
+.hour-period {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  background-color: #e6f4ea;
+  color: var(--wechat-green-dark);
+}
+
+.hour-period--night {
+  background-color: #dde4ee;
+  color: #2c3e50;
+}
+
+.hour-temp {
+  font-size: 1.375rem;
+  font-weight: 700;
+  color: var(--wechat-text);
+  line-height: 1.15;
+}
+
+.hour-desc {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--wechat-text-muted);
+  min-height: 2.2em;
+}
+
+.hour-rain {
+  margin: 0;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--wechat-divider);
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.rain-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+}
+
+.rain-row dt {
+  color: var(--wechat-text-muted);
+}
+
+.rain-row dd {
+  margin: 0;
+  font-weight: 600;
+  color: var(--wechat-text);
+}

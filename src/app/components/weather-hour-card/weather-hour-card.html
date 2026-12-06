@@ -1,1 +1,32 @@
-<p>weather-hour-card works!</p>
+<article
+  class="hour-card"
+  [class.hour-card--current]="hour().isCurrentHour"
+  [class.hour-card--night]="!hour().isDay"
+  [class.hour-card--past]="hour().isPastHour"
+  [attr.aria-label]="'Weer om ' + hour().timeLabel"
+>
+  <header class="hour-header">
+    <span class="hour-time">{{ hour().timeLabel }}</span>
+    <span
+      class="hour-period"
+      [class.hour-period--night]="!hour().isDay"
+    >
+      {{ hour().isDay ? 'Dag' : 'Nacht' }}
+    </span>
+  </header>
+
+  <div class="hour-temp">{{ hour().temperature }} °C</div>
+
+  <p class="hour-desc">{{ hour().weatherDescription }}</p>
+
+  <dl class="hour-rain">
+    <div class="rain-row">
+      <dt>Kans</dt>
+      <dd>{{ hour().precipitationProbability }}%</dd>
+    </div>
+    <div class="rain-row">
+      <dt>Neerslag</dt>
+      <dd>{{ hour().precipitation }} mm</dd>
+    </div>
+  </dl>
+</article>

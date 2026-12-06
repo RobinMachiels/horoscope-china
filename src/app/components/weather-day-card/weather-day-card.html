@@ -1,1 +1,44 @@
-<p>weather-day-card works!</p>
+<section class="day-card" aria-label="Dagoverzicht van het weer">
+  <div class="day-header">
+    <div>
+      <p class="day-date">{{ summary().dateLabel }}</p>
+      <h2 class="day-location">
+        {{ location().name }}
+        @if (location().country) {
+          <span class="day-country">, {{ location().country }}</span>
+        }
+      </h2>
+    </div>
+
+    @if (summary().currentTemp !== null) {
+      <div class="current-block">
+        <span class="current-temp">{{ summary().currentTemp }} °C</span>
+        <span class="current-desc">
+          Nu: {{ summary().currentDescription }}
+          @if (summary().isCurrentDay !== null) {
+            ({{ summary().isCurrentDay ? 'Dag' : 'Nacht' }})
+          }
+        </span>
+      </div>
+    }
+  </div>
+
+  <div class="day-metrics">
+    <div class="metric">
+      <span class="metric-label">Min / Max</span>
+      <span class="metric-value">{{ summary().minTemp }} °C / {{ summary().maxTemp }} °C</span>
+    </div>
+    <div class="metric">
+      <span class="metric-label">Totale neerslag</span>
+      <span class="metric-value">{{ summary().totalPrecipitation }} mm</span>
+    </div>
+    <div class="metric">
+      <span class="metric-label">Max neerslagkans</span>
+      <span class="metric-value">{{ summary().maxPrecipitationProbability }}%</span>
+    </div>
+    <div class="metric">
+      <span class="metric-label">Overheersend weer</span>
+      <span class="metric-value">{{ summary().dominantDescription }}</span>
+    </div>
+  </div>
+</section>

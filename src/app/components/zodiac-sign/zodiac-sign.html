@@ -14,9 +14,12 @@
     <h2 class="panel-title">{{ title() }}</h2>
   </div>
 
-  <ul class="traits-list" [attr.aria-label]="label() + ' eigenschappen'">
+  <!-- <ul class="traits-list" [attr.aria-label]="label() + ' eigenschappen'">
     @for (trait of traits(); track trait) {
       <li class="trait-item">{{ trait }}</li>
     }
+  </ul> -->
+  <ul class="traits-list" [attr.aria-label]="label() + ' eigenschappen'">
+      <li class="trait-item">{{ trait() }}</li>
   </ul>
 </article>

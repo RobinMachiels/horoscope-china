@@ -1,1 +1,98 @@
-<p>weather works!</p>
+<main class="wechat-main">
+  <section class="wechat-card" aria-label="Weeroverzicht per uur">
+    <div class="weather-controls">
+      <form class="search-form" (submit)="onSearchSubmit($event)">
+        <label for="city-search" class="search-label">Stad zoeken</label>
+        <div class="search-row">
+          <input
+            id="city-search"
+            type="search"
+            class="search-input"
+            placeholder="Bijv. Brussel, Antwerpen, Amsterdam"
+            [value]="searchQuery()"
+            (input)="onSearchInput($event)"
+          />
+          <button
+            type="submit"
+            class="btn-primary"
+            [disabled]="store.searching() || searchQuery().trim().length < 2"
+          >
+            {{ store.searching() ? 'Zoeken...' : 'Zoeken' }}
+          </button>
+        </div>
+      </form>
+
+      <div class="filter-group">
+        <button
+          type="button"
+          class="btn-toggle"
+          [attr.aria-pressed]="store.showRemainingOnly()"
+          (click)="onToggleRemaining()"
+        >
+          {{ store.showRemainingOnly() ? 'Toon alle 24 uur' : 'Alleen resterende uren' }}
+        </button>
+      </div>
+    </div>
+
+    @if (store.searchError(); as searchErr) {
+      <p class="status-message status-message--error" role="alert">{{ searchErr }}</p>
+    }
+
+    @if (store.searchResults().length > 0) {
+      <ul class="search-results" aria-label="Zoekresultaten steden">
+        @for (city of store.searchResults(); track city.id) {
+          <li>
+            <button
+              type="button"
+              class="search-result-btn"
+              (click)="onSelectCity(city)"
+            >
+              <span class="result-name">{{ city.name }}</span>
+              <span class="result-meta">
+                @if (city.admin1) {
+                  {{ city.admin1 }},
+                }
+                {{ city.country }}
+              </span>
+            </button>
+          </li>
+        }
+      </ul>
+    }
+
+    <div class="section-divider" role="separator"></div>
+
+    @if (store.loading()) {
+      <p class="status-message" role="status">Weergegevens laden...</p>
+    } @else if (store.error(); as err) {
+      <div class="error-box" role="alert">
+        <p class="status-message status-message--error">{{ err }}</p>
+        <button type="button" class="btn-primary" (click)="onRetry()">
+          Opnieuw proberen
+        </button>
+      </div>
+    } @else {
+      @if (store.dailySummary(); as summary) {
+        <app-weather-day-card
+          [location]="store.location()"
+          [summary]="summary"
+        />
+      }
+
+      @if (store.visibleHourlyItems().length > 0) {
+        <section class="hourly-section" aria-label="Uurlijkse voorspelling">
+          <h3 class="hourly-heading">Uuroverzicht (vandaag)</h3>
+          <div class="hourly-grid">
+            @for (hour of store.visibleHourlyItems(); track hour.isoTime) {
+              <app-weather-hour-card [hour]="hour" />
+            }
+          </div>
+        </section>
+      } @else {
+        <p class="status-message" role="status">
+          Geen uurlijkse weergegevens beschikbaar voor deze selectie.
+        </p>
+      }
+    }
+  </section>
+</main>

@@ -14,6 +14,6 @@ export const routes: Routes = [
   {
     path: 'weather',
     loadComponent: () =>
-      import('./pages/weather/weather').then((m) => m.Weather),
+      import('./pages/weather-page/weather-page').then((m) => m.WeatherPage),
   },
 ];

@@ -6,11 +6,11 @@ import { WeatherStore } from '../../services/weather-store';
 
 @Component({
   imports: [WeatherDayCard, WeatherHourCard],
-  selector: 'app-weather',
-  styleUrl: './weather.css',
-  templateUrl: './weather.html',
+  selector: 'app-weather-page',
+  styleUrl: './weather-page.css',
+  templateUrl: './weather-page.html',
 })
-export class Weather implements OnInit {
+export class WeatherPage implements OnInit {
   protected readonly store = inject(WeatherStore);
   protected readonly searchQuery = signal<string>('');
 
